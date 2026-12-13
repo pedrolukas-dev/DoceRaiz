@@ -1,0 +1,14 @@
+<div class="area-shell">
+  <aside class="area-sidebar" aria-label="Navegação da área do cliente">
+    <a class="brand" routerLink="/cliente/dashboard">Doce Raiz</a>
+    <nav>
+      <a routerLink="/cliente/dashboard" routerLinkActive="active">Início</a>
+      <a routerLink="/cliente/perfil" routerLinkActive="active">Meu perfil</a>
+      <a routerLink="/cliente/encomendas" routerLinkActive="active">Minhas encomendas</a>
+      <a routerLink="/encomendar" routerLinkActive="active">Nova encomenda</a>
+    </nav>
+  </aside>
+  <main>
+    <router-outlet />
+  </main>
+</div>

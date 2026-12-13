@@ -1,0 +1,15 @@
+<div class="area-shell">
+  <aside class="area-sidebar" aria-label="Navegação administrativa">
+    <a class="brand" routerLink="/admin/dashboard">Doce Raiz</a>
+    <nav>
+      <a routerLink="/admin/dashboard" routerLinkActive="active">Painel</a>
+      <a routerLink="/admin/produtos" routerLinkActive="active">Produtos</a>
+      <a routerLink="/admin/categorias" routerLinkActive="active">Categorias</a>
+      <a routerLink="/admin/encomendas" routerLinkActive="active">Encomendas</a>
+      <a routerLink="/admin/clientes" routerLinkActive="active">Clientes</a>
+    </nav>
+  </aside>
+  <main>
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,8 @@
+.area-shell { min-height: 100dvh; display: grid; grid-template-columns: 230px minmax(0, 1fr); background: var(--creme); }
+.area-sidebar { position: sticky; top: 0; height: 100dvh; padding: 2rem 1.25rem; background: var(--marrom); color: white; }
+.brand { display: block; margin-bottom: 2.5rem; color: white; font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+nav { display: grid; gap: .4rem; }
+nav a { border-radius: 8px; color: #fff; padding: .75rem .85rem; text-decoration: none; }
+nav a:hover, nav a.active { background: rgba(245, 235, 221, .14); }
+main { min-width: 0; padding: 2rem; }
+@media (max-width: 760px) { .area-shell { grid-template-columns: 1fr; } .area-sidebar { position: static; height: auto; } nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } main { padding: 1.25rem; } }
