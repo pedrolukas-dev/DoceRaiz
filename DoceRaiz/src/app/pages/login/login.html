@@ -1,0 +1,35 @@
+<section class="login-page">
+  <div class="login-card">
+    <p class="eyebrow">Área autenticada</p>
+    <h1>Entre na sua conta</h1>
+    <p>Acesse suas encomendas e acompanhe cada etapa.</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="enviar()" novalidate>
+      <label>
+        E-mail
+        <input type="email" formControlName="email" autocomplete="email" />
+        @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+          <small>Informe um e-mail válido.</small>
+        }
+      </label>
+
+      <label>
+        Senha
+        <input type="password" formControlName="senha" autocomplete="current-password" />
+        @if (loginForm.controls.senha.touched && loginForm.controls.senha.invalid) {
+          <small>Informe sua senha.</small>
+        }
+      </label>
+
+      @if (mensagemErro(); as mensagem) {
+        <p class="form-message error" role="alert">{{ mensagem }}</p>
+      }
+
+      <button type="submit" [disabled]="carregando()">
+        {{ carregando() ? 'Entrando...' : 'Entrar' }}
+      </button>
+
+      <p class="register-message">Ainda não possui conta? <a routerLink="/cadastrar">Criar cadastro</a></p>
+    </form>
+  </div>
+</section>

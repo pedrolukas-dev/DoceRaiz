@@ -1,0 +1,15 @@
+.login-page { min-height: 650px; display: grid; place-items: center; padding: 3.5rem 20px; background: var(--creme); }
+.login-card { width: min(480px, 100%); border: 1px solid var(--areia); border-radius: 16px; background: white; padding: clamp(1.5rem, 5vw, 3rem); box-shadow: 0 16px 40px rgba(99, 67, 51, .10); }
+.eyebrow { color: var(--verde-oliva); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+h1 { margin: .35rem 0 .5rem; color: var(--marrom); font-family: var(--font-title); }
+form { display: grid; gap: 1rem; margin-top: 1.5rem; }
+label { display: grid; gap: .45rem; color: var(--marrom); font-size: .88rem; font-weight: 700; }
+input { width: 100%; border: 1px solid var(--areia); border-radius: 8px; background: #fffdf8; padding: .78rem .85rem; color: var(--marrom); }
+input:focus { outline: 3px solid rgba(120, 129, 90, .22); border-color: var(--verde-oliva); }
+small { color: #9a3f38; }
+.form-message { border-radius: 8px; padding: .75rem; font-size: .88rem; }
+.form-message.error { background: #f8ece8; color: #7a5146; }
+button { border: 0; border-radius: 999px; background: var(--caramelo); color: white; padding: .85rem 1.2rem; font-weight: 800; cursor: pointer; }
+button:disabled { background: #bda99a; cursor: wait; }
+.register-message { text-align: center; font-size: .9rem; }
+.register-message a { color: var(--caramelo); font-weight: 800; }

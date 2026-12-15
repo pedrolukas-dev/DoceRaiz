@@ -1,0 +1,86 @@
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Confeitaria artesanal familiar</p>
+      <h1 id="hero-title">Sabores que preservam nossas raízes.</h1>
+      <p class="hero-text">Bolos e tortas preparados com carinho, tradição e receitas familiares.</p>
+      <div class="hero-actions">
+        <a class="primary-button" routerLink="/catalogo">Conheça nossos produtos</a>
+        <a class="secondary-button" routerLink="/" fragment="historia">Nossa história</a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img
+        src="assets/images/bolos/bolo-tres-chocolates.jfif"
+        width="900"
+        height="700"
+        alt="Bolo artesanal de três chocolates da Doce Raiz"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="intro section" aria-labelledby="essencia-title">
+  <p class="eyebrow">Nossa essência</p>
+  <h2 id="essencia-title">Receitas feitas com tempo, cuidado e afeto</h2>
+  <p>Na Doce Raiz, cada criação começa pela escolha cuidadosa dos ingredientes e pelo respeito às receitas familiares. O resultado são doces artesanais feitos para celebrar pessoas e histórias.</p>
+</section>
+
+<section class="categories section" aria-labelledby="categories-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Escolha pelo tipo</p>
+      <h2 id="categories-title">Nossas categorias</h2>
+    </div>
+  </div>
+  <div class="category-grid">
+    <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Bolos' }">
+      <img ngSrc="/assets/images/bolos/bolo-chocolate-laranja.jfif" width="700" height="500" alt="Bolo artesanal de chocolate com laranja" />
+      <span><strong>Bolos</strong><small>Clássicos e especiais</small></span>
+    </a>
+    <a class="category-card" routerLink="/catalogo" [queryParams]="{ categoria: 'Tortas' }">
+      <img ngSrc="/assets/images/tortas/torta-morango.jfif" width="700" height="500" alt="Torta artesanal de morango" />
+      <span><strong>Tortas</strong><small>Frutas e sabores delicados</small></span>
+    </a>
+  </div>
+</section>
+
+<section class="featured section" aria-labelledby="featured-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Criações especiais</p>
+      <h2 id="featured-title">Destaques da confeitaria</h2>
+    </div>
+    <a class="text-link" routerLink="/catalogo">Ver todos os produtos</a>
+  </div>
+
+  <div class="product-grid">
+    <article class="product-card">
+      <a routerLink="/produto/bolo-chocolate" aria-label="Ver detalhes do Bolo de Chocolate">
+        <img ngSrc="/assets/images/bolos/bolo-chocolate.jfif" width="700" height="500" alt="Bolo artesanal de chocolate" />
+        <div><p class="category">Bolos</p><h3>Bolo de Chocolate</h3></div>
+      </a>
+    </article>
+    <article class="product-card">
+      <a routerLink="/produto/torta-morango" aria-label="Ver detalhes da Torta de Morango">
+        <img ngSrc="/assets/images/tortas/torta-morango.jfif" width="700" height="500" alt="Torta artesanal de morango" />
+        <div><p class="category">Tortas</p><h3>Torta de Morango</h3></div>
+      </a>
+    </article>
+    <article class="product-card">
+      <a routerLink="/produto/bolo-caramelo" aria-label="Ver detalhes do Bolo de Caramelo">
+        <img ngSrc="/assets/images/bolos/bolo-caramelo-salgado.jfif" width="700" height="500" alt="Bolo artesanal de caramelo" />
+        <div><p class="category">Bolos</p><h3>Bolo de Caramelo</h3></div>
+      </a>
+    </article>
+  </div>
+</section>
+
+<section id="historia" class="tradition" aria-labelledby="tradition-title">
+  <div>
+    <p class="eyebrow">Tradição familiar</p>
+    <h2 id="tradition-title">Um doce encontro entre memória e celebração</h2>
+  </div>
+  <p>Receitas que atravessam gerações inspiram cada encomenda. Produzimos em pequenas quantidades para preservar sabor, textura e o cuidado artesanal em cada detalhe.</p>
+</section>

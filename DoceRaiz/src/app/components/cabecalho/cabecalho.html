@@ -1,0 +1,28 @@
+<header class="site-header">
+  <a class="brand" routerLink="/" aria-label="Doce Raiz — página inicial" (click)="fecharMenu()">
+    <span class="brand-mark" aria-hidden="true">DR</span>
+    <span class="brand-copy">
+      <strong>Doce Raiz</strong>
+      <small>Tradição e receitas familiares</small>
+    </span>
+  </a>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Abrir ou fechar menu"
+    aria-controls="main-navigation"
+    [attr.aria-expanded]="menuAberto()"
+    (click)="alternarMenu()"
+  >
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav id="main-navigation" class="main-nav" [class.open]="menuAberto()" aria-label="Navegação principal">
+    <a routerLink="/" fragment="inicio" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="fecharMenu()">Início</a>
+    <a routerLink="/catalogo" routerLinkActive="active" (click)="fecharMenu()">Catálogo</a>
+    <a routerLink="/" fragment="historia" (click)="fecharMenu()">Nossa história</a>
+    <a routerLink="/" fragment="contato" (click)="fecharMenu()">Contato</a>
+    <a class="account-link" routerLink="/login" routerLinkActive="active" (click)="fecharMenu()">Entrar</a>
+  </nav>
+</header>

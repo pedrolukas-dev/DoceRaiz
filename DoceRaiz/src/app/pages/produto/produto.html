@@ -1,0 +1,34 @@
+<section class="product-page">
+  @if (produto(); as item) {
+    <div class="product-layout">
+      <div class="product-image">
+        <img [ngSrc]="item.imagemUrl" width="900" height="700" [alt]="item.nome" priority />
+      </div>
+
+      <article class="product-info">
+        <p class="category">{{ item.categoria.nome }}</p>
+        <h1>{{ item.nome }}</h1>
+        <p class="availability" [class.unavailable]="!item.disponivel">
+          {{ item.disponivel ? 'Disponível para encomenda' : 'Produto indisponível' }}
+        </p>
+        <p class="description">{{ item.descricaoCompleta }}</p>
+        <p class="demo-price"><span>Preço demonstrativo</span><strong>{{ formatarPreco(item) }}</strong></p>
+
+        @if (item.disponivel) {
+          <a class="order-button" [routerLink]="['/encomendar']" [queryParams]="{ produto: item.slug }">Solicitar encomenda</a>
+        } @else {
+          <button class="order-button" type="button" disabled>Solicitar encomenda</button>
+        }
+
+        <p class="order-note">A solicitação não representa confirmação automática da encomenda.</p>
+        <a class="back-link" routerLink="/catalogo">← Voltar ao catálogo</a>
+      </article>
+    </div>
+  } @else {
+    <div class="not-found">
+      <p class="category">Produto não encontrado</p>
+      <h1>Esta criação não está disponível no catálogo</h1>
+      <a routerLink="/catalogo">Voltar ao catálogo</a>
+    </div>
+  }
+</section>

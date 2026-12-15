@@ -1,0 +1,10 @@
+.clientes-page { max-width: 1100px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+.eyebrow { color: var(--verde-oliva); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+h1 { margin: .25rem 0 1.5rem; color: var(--marrom); font-family: var(--font-title); }
+.search-panel { border: 1px solid var(--areia); border-radius: 12px; background: white; padding: 1rem; }
+label { display: grid; gap: .45rem; color: var(--marrom); font-weight: 700; }
+input { width: min(420px, 100%); border: 1px solid var(--areia); border-radius: 8px; padding: .75rem; }
+.empty-state { margin-top: 1rem; border: 1px dashed var(--areia); border-radius: 12px; background: white; padding: 2.5rem 1rem; text-align: center; color: var(--marrom); }
+.empty-state p { margin: 0 0 .35rem; font-weight: 800; }
+.empty-state small { color: #765d4f; }
