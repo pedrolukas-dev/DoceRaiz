@@ -1,0 +1,24 @@
+.order-form-page { width: min(900px, calc(100% - 40px)); margin: 0 auto; padding: 3.5rem 0 5rem; }
+.back-link { color: var(--caramelo); font-weight: 800; }
+header { max-width: 720px; margin: 1.5rem 0; }
+.eyebrow { color: var(--verde-oliva); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+h1 { margin: .35rem 0 .75rem; color: var(--marrom); font-family: var(--font-title); font-size: clamp(2.2rem, 5vw, 3.5rem); }
+header > p:last-child { color: #765d4f; line-height: 1.6; }
+form { display: grid; gap: 1.2rem; border: 1px solid var(--areia); border-radius: 14px; background: white; padding: clamp(1.1rem, 4vw, 2rem); box-shadow: 0 10px 28px rgba(99, 67, 51, .06); }
+.order-fields { display: grid; gap: 1rem; }
+label { display: grid; gap: .45rem; color: var(--marrom); font-size: .9rem; font-weight: 800; }
+label span { color: #765d4f; font-weight: 400; }
+input, select, textarea { width: 100%; border: 1px solid var(--areia); border-radius: 8px; background: #fffdf8; padding: .75rem .85rem; color: var(--marrom); font: inherit; }
+input:focus, select:focus, textarea:focus { outline: 3px solid rgba(120, 129, 90, .22); border-color: var(--verde-oliva); }
+fieldset { display: grid; gap: .85rem; border: 0; border-top: 1px solid var(--areia); padding: 1rem 0 0; }
+legend { padding: .5rem .5rem .5rem 0; color: var(--marrom); font-family: var(--font-title); font-size: 1.35rem; font-weight: 800; }
+.order-item { display: grid; grid-template-columns: minmax(0, 1fr) 130px auto; align-items: end; gap: .75rem; border: 1px solid #eee5da; border-radius: 10px; padding: .9rem; }
+.remove-item, .add-item { border: 1px solid var(--areia); border-radius: 999px; background: white; color: var(--marrom); padding: .65rem .9rem; font-weight: 800; cursor: pointer; }
+.remove-item:disabled { opacity: .5; cursor: not-allowed; }
+.add-item { justify-self: start; color: var(--verde-oliva); }
+.submit-button { justify-self: start; border: 0; border-radius: 999px; background: var(--caramelo); color: white; padding: .9rem 1.3rem; font-weight: 800; cursor: pointer; }
+.submit-button:disabled { background: #bda99a; cursor: wait; }
+small, .form-error { color: #7a5146; }
+.form-error, .form-state { border-radius: 8px; background: #f8ece8; padding: .8rem; }
+.form-state { color: var(--marrom); }
+@media (max-width: 650px) { .order-form-page { width: min(100% - 28px, 900px); padding-top: 2rem; } .order-item { grid-template-columns: 1fr; } }

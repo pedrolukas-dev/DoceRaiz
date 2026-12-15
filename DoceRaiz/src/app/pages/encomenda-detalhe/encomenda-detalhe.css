@@ -1,0 +1,28 @@
+.order-detail-page { max-width: 1050px; margin: 0 auto; }
+.back-link { display: inline-block; margin-bottom: 1.2rem; color: var(--caramelo); font-weight: 800; }
+.detail-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+.eyebrow { color: var(--verde-oliva); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2 { color: var(--marrom); font-family: var(--font-title); }
+h1 { margin: .25rem 0; }
+h2 { margin: 0 0 1rem; font-size: 1.3rem; }
+.status-badge { border-radius: 999px; background: rgba(120, 129, 90, .14); color: #566044; padding: .45rem .8rem; font-size: .8rem; font-weight: 800; }
+.detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.detail-card { margin-bottom: 1rem; border: 1px solid var(--areia); border-radius: 12px; background: white; padding: 1.2rem; color: var(--marrom); }
+dl { display: grid; gap: .8rem; margin: 0; }
+dl > div { display: grid; grid-template-columns: minmax(120px, .7fr) 1fr; gap: .8rem; }
+dt { color: #765d4f; font-size: .88rem; }
+dd { margin: 0; font-weight: 700; }
+.items-list { display: grid; gap: .85rem; }
+.item-row { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #eee5da; padding-bottom: .75rem; }
+.item-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.item-row div { display: grid; gap: .2rem; }
+.item-row span, .history-card li span { color: #765d4f; font-size: .88rem; }
+.status-editor label { display: grid; width: min(360px, 100%); gap: .4rem; color: var(--marrom); font-weight: 700; }
+.status-editor select { border: 1px solid var(--areia); border-radius: 8px; background: white; padding: .7rem; }
+.status-editor button { margin-top: .8rem; border: 0; border-radius: 999px; background: var(--caramelo); color: white; padding: .75rem 1rem; font-weight: 800; cursor: pointer; }
+.status-editor button:disabled { background: #bda99a; cursor: not-allowed; }
+.history-card ol { display: grid; gap: .8rem; margin: 0; padding-left: 1.3rem; }
+.history-card li { display: grid; gap: .25rem; }
+.detail-state { border: 1px dashed var(--areia); border-radius: 12px; background: white; padding: 2rem; color: #765d4f; }
+.detail-state.error { color: #7a5146; }
+@media (max-width: 720px) { .detail-grid { grid-template-columns: 1fr; } .detail-header { align-items: start; flex-direction: column; } }

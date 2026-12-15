@@ -1,0 +1,77 @@
+<section class="order-detail-page" aria-labelledby="order-detail-title">
+  <a class="back-link" [routerLink]="voltarUrl()">← Voltar às encomendas</a>
+
+  @if (carregando()) {
+    <div class="detail-state" role="status">Carregando encomenda...</div>
+  } @else if (erro(); as mensagem) {
+    <div class="detail-state error" role="alert">{{ mensagem }}</div>
+  } @else if (encomenda(); as pedido) {
+    <header class="detail-header">
+      <div>
+        <p class="eyebrow">{{ administrador ? 'Painel administrativo' : 'Área do cliente' }}</p>
+        <h1 id="order-detail-title">Encomenda #{{ pedido.id }}</h1>
+        @if (administrador) { <p>{{ pedido.clienteNome }}</p> }
+      </div>
+      <span class="status-badge">{{ statusLabel(pedido.status) }}</span>
+    </header>
+
+    <div class="detail-grid">
+      <article class="detail-card">
+        <h2>Resumo</h2>
+        <dl>
+          <div><dt>Solicitada em</dt><dd>{{ formatarData(pedido.dataSolicitacao) }}</dd></div>
+          <div><dt>Data pretendida</dt><dd>{{ formatarData(pedido.dataPretendida) }}</dd></div>
+          <div><dt>Status</dt><dd>{{ statusLabel(pedido.status) }}</dd></div>
+          <div><dt>Valor total</dt><dd>{{ formatarPreco(pedido.valorTotal) }}</dd></div>
+          @if (pedido.observacoes) { <div><dt>Observações</dt><dd>{{ pedido.observacoes }}</dd></div> }
+        </dl>
+      </article>
+
+      <article class="detail-card">
+        <h2>Itens da encomenda</h2>
+        <div class="items-list">
+          @for (item of pedido.itens; track item.produtoId) {
+            <div class="item-row">
+              <div><strong>{{ item.produtoNome }}</strong><span>{{ item.quantidade }} × {{ formatarPreco(item.precoUnitario) }}</span></div>
+              <strong>{{ formatarPreco(item.subtotal) }}</strong>
+            </div>
+          }
+        </div>
+      </article>
+    </div>
+
+    @if (administrador) {
+      <article class="detail-card status-editor">
+        <h2>Atualizar status</h2>
+        <label>
+          Novo status
+          <select [formControl]="statusControl">
+            @for (estado of estados; track estado) { <option [value]="estado">{{ statusLabel(estado) }}</option> }
+          </select>
+        </label>
+        <button type="button" (click)="alterarStatus()" [disabled]="atualizando() || statusControl.value === pedido.status">
+          {{ atualizando() ? 'Salvando...' : 'Salvar status' }}
+        </button>
+        @if (mensagemStatus(); as mensagem) { <p role="status">{{ mensagem }}</p> }
+      </article>
+    }
+
+    <article class="detail-card history-card">
+      <h2>Histórico de status</h2>
+      @if (erroHistorico()) {
+        <p role="alert">Não foi possível carregar o histórico.</p>
+      } @else if (historico().length > 0) {
+        <ol>
+          @for (evento of historico(); track evento.id) {
+            <li>
+              <strong>{{ statusLabel(evento.statusNovo) }}</strong>
+              <span>{{ formatarData(evento.dataAlteracao) }} · {{ evento.usuarioNome }}</span>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p>Nenhuma alteração de status registrada.</p>
+      }
+    </article>
+  }
+</section>

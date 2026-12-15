@@ -2,9 +2,9 @@
   <div class="login-card">
     <p class="eyebrow">Área autenticada</p>
     <h1>Entre na sua conta</h1>
-    <p>Acesse suas encomendas e acompanhe cada etapa.</p>
+    <p>Acesse sua área para acompanhar seus pedidos e encomendas.</p>
 
-    <form [formGroup]="loginForm" (ngSubmit)="enviar()" novalidate>
+    <form [formGroup]="loginForm" (ngSubmit)="entrar()" novalidate>
       <label>
         E-mail
         <input type="email" formControlName="email" autocomplete="email" />
@@ -28,7 +28,6 @@
       <button type="submit" [disabled]="carregando()">
         {{ carregando() ? 'Entrando...' : 'Entrar' }}
       </button>
-
       <p class="register-message">Ainda não possui conta? <a routerLink="/cadastrar">Criar cadastro</a></p>
     </form>
   </div>

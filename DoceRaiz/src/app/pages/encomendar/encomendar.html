@@ -1,0 +1,66 @@
+<section class="order-form-page" aria-labelledby="new-order-title">
+  <a class="back-link" routerLink="/catalogo">← Voltar ao catálogo</a>
+  <header>
+    <p class="eyebrow">Feito para celebrar</p>
+    <h1 id="new-order-title">Solicitar encomenda</h1>
+    <p>Escolha os produtos e a data desejada. A confirmação será feita pela equipe da Doce Raiz.</p>
+  </header>
+
+  @if (carregando()) {
+    <p class="form-state" role="status">Preparando sua encomenda...</p>
+  } @else if (produtos().length === 0) {
+    <p class="form-state">Não há produtos disponíveis para encomenda no momento.</p>
+  } @else {
+    <form [formGroup]="pedidoForm" (ngSubmit)="enviar()" novalidate>
+      <div class="order-fields">
+        <label>
+          Data pretendida
+          <input type="date" formControlName="dataPretendida" [min]="dataMinima" />
+          @if (pedidoForm.controls.dataPretendida.touched && pedidoForm.controls.dataPretendida.invalid) {
+            <small>Informe a data desejada.</small>
+          }
+        </label>
+
+        <label>
+          Observações <span>(opcional)</span>
+          <textarea formControlName="observacoes" rows="3" maxlength="500"></textarea>
+          @if (pedidoForm.controls.observacoes.touched && pedidoForm.controls.observacoes.invalid) {
+            <small>Use até 500 caracteres.</small>
+          }
+        </label>
+      </div>
+
+      <fieldset formArrayName="itens">
+        <legend>Produtos</legend>
+        @for (item of itens.controls; track $index) {
+          <div class="order-item" [formGroupName]="$index">
+            <label>
+              Produto
+              <select formControlName="produtoId">
+                <option [ngValue]="0">Selecione um produto</option>
+                @for (produto of produtos(); track produto.id) {
+                  <option [ngValue]="produto.id">{{ produto.nome }} — {{ formatarPreco(produto.preco) }}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Quantidade
+              <input type="number" min="1" step="1" formControlName="quantidade" />
+            </label>
+            <button type="button" class="remove-item" (click)="removerItem($index)" [disabled]="itens.length === 1" aria-label="Remover produto">Remover</button>
+          </div>
+        }
+      </fieldset>
+
+      <button type="button" class="add-item" (click)="adicionarItem()">Adicionar outro produto</button>
+
+      @if (erro(); as mensagem) {
+        <p class="form-error" role="alert">{{ mensagem }}</p>
+      }
+
+      <button class="submit-button" type="submit" [disabled]="enviando()">
+        {{ enviando() ? 'Enviando solicitação...' : 'Enviar solicitação' }}
+      </button>
+    </form>
+  }
+</section>

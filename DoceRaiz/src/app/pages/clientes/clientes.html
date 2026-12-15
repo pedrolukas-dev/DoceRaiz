@@ -9,12 +9,27 @@
   <div class="search-panel">
     <label>
       Pesquisar cliente
-      <input type="search" placeholder="Nome ou e-mail" aria-label="Pesquisar cliente por nome ou e-mail" />
+      <input type="search" [formControl]="pesquisa" placeholder="Nome, e-mail ou telefone" aria-label="Pesquisar cliente por nome, e-mail ou telefone" />
     </label>
   </div>
 
-  <div class="empty-state">
-    <p>Nenhum cliente carregado.</p>
-    <small>A listagem será preenchida após a integração com o Back-end.</small>
-  </div>
+  @if (carregando()) {
+    <div class="empty-state" role="status"><p>Carregando clientes...</p></div>
+  } @else if (erro(); as mensagem) {
+    <div class="empty-state" role="alert"><p>{{ mensagem }}</p></div>
+  } @else if (clientesFiltrados().length > 0) {
+    <div class="client-list" role="list" aria-label="Clientes cadastrados">
+      @for (cliente of clientesFiltrados(); track cliente.id) {
+        <article class="client-row" role="listitem">
+          <div><strong>{{ cliente.nome }}</strong><span>{{ cliente.email }}</span></div>
+          <div><span>{{ cliente.telefone || 'Telefone não informado' }}</span><small>ID {{ cliente.id }}</small></div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>{{ clientes().length ? 'Nenhum cliente corresponde à pesquisa.' : 'Ainda não há clientes cadastrados.' }}</p>
+      @if (clientes().length) { <small>Altere o termo e tente novamente.</small> }
+    </div>
+  }
 </section>

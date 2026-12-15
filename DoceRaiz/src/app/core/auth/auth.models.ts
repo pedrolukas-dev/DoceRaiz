@@ -1,25 +1,22 @@
 export type PerfilUsuario = 'ADMIN' | 'CLIENTE';
 
-export interface CredenciaisLogin {
+export interface LoginRequest {
   email: string;
   senha: string;
 }
 
-export interface CadastroCliente {
+export interface CadastroRequest {
   nome: string;
   email: string;
-  telefone: string;
   senha: string;
+  telefone: string;
 }
 
-export interface RespostaAutenticacao {
-  token: string;
-  usuario?: UsuarioAutenticado;
-}
-
-export interface UsuarioAutenticado {
-  id: number;
+export interface AuthResponse {
+  usuarioId: number;
   nome: string;
   email: string;
   perfil: PerfilUsuario;
+  /** O endpoint de cadastro omite este campo; o login retorna o JWT. */
+  token?: string;
 }

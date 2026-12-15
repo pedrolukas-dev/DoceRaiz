@@ -1,0 +1,10 @@
+.dashboard-page { max-width: 1100px; margin: 0 auto; }
+.eyebrow { color: var(--verde-oliva); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+h1 { margin: .25rem 0 .5rem; color: var(--marrom); font-family: var(--font-title); }
+header > p:last-child { color: #765d4f; }
+.indicator-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.indicator-card { display: grid; gap: .75rem; border: 1px solid var(--areia); border-radius: 14px; background: white; padding: 1.25rem; box-shadow: 0 8px 22px rgba(99, 67, 51, .06); }
+.indicator-card span { color: #765d4f; font-size: .9rem; font-weight: 700; }
+.indicator-card strong { color: var(--marrom); font-family: var(--font-title); font-size: 2rem; }
+.dashboard-state { margin-top: 2rem; border-radius: 12px; background: white; padding: 1.5rem; color: var(--marrom); }
+.dashboard-state.error { color: #7a5146; }

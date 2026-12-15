@@ -4,5 +4,9 @@
 nav { display: grid; gap: .4rem; }
 nav a { border-radius: 8px; color: #fff; padding: .75rem .85rem; text-decoration: none; }
 nav a:hover, nav a.active { background: rgba(255, 255, 255, .16); }
+.session-controls { display: grid; gap: .65rem; margin-top: 2rem; border-top: 1px solid rgba(255, 255, 255, .25); padding-top: 1rem; }
+.session-controls span { overflow-wrap: anywhere; color: rgba(255, 255, 255, .9); font-size: .88rem; }
+.session-controls button { justify-self: start; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px; background: transparent; color: white; padding: .45rem .9rem; font: inherit; font-size: .85rem; cursor: pointer; }
+.session-controls button:hover { background: rgba(255, 255, 255, .16); }
 main { min-width: 0; padding: 2rem; }
 @media (max-width: 760px) { .area-shell { grid-template-columns: 1fr; } .area-sidebar { position: static; height: auto; } nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } main { padding: 1.25rem; } }

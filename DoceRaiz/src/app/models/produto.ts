@@ -1,13 +1,10 @@
-import { Categoria } from './categoria';
-
 export interface Produto {
   id: number;
-  slug: string;
   nome: string;
-  descricao: string;
-  descricaoCompleta: string;
-  precoDemonstrativo: number;
-  categoria: Categoria;
-  disponivel: boolean;
-  imagemUrl: string;
+  descricao: string | null;
+  preco: number;
+  imagem: string | null;
+  disponivel: boolean | null;
+  categoriaId: number;
+  categoriaNome: string | null;
 }

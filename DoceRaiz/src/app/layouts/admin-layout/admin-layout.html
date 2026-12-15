@@ -8,6 +8,12 @@
       <a routerLink="/admin/encomendas" routerLinkActive="active">Encomendas</a>
       <a routerLink="/admin/clientes" routerLinkActive="active">Clientes</a>
     </nav>
+    @if (usuario(); as conta) {
+      <div class="session-controls">
+        <span>{{ conta.nome }}</span>
+        <button type="button" (click)="sair()">Sair</button>
+      </div>
+    }
   </aside>
   <main>
     <router-outlet />

@@ -55,26 +55,22 @@
     <a class="text-link" routerLink="/catalogo">Ver todos os produtos</a>
   </div>
 
-  <div class="product-grid">
-    <article class="product-card">
-      <a routerLink="/produto/bolo-chocolate" aria-label="Ver detalhes do Bolo de Chocolate">
-        <img ngSrc="/assets/images/bolos/bolo-chocolate.jfif" width="700" height="500" alt="Bolo artesanal de chocolate" />
-        <div><p class="category">Bolos</p><h3>Bolo de Chocolate</h3></div>
-      </a>
-    </article>
-    <article class="product-card">
-      <a routerLink="/produto/torta-morango" aria-label="Ver detalhes da Torta de Morango">
-        <img ngSrc="/assets/images/tortas/torta-morango.jfif" width="700" height="500" alt="Torta artesanal de morango" />
-        <div><p class="category">Tortas</p><h3>Torta de Morango</h3></div>
-      </a>
-    </article>
-    <article class="product-card">
-      <a routerLink="/produto/bolo-caramelo" aria-label="Ver detalhes do Bolo de Caramelo">
-        <img ngSrc="/assets/images/bolos/bolo-caramelo-salgado.jfif" width="700" height="500" alt="Bolo artesanal de caramelo" />
-        <div><p class="category">Bolos</p><h3>Bolo de Caramelo</h3></div>
-      </a>
-    </article>
-  </div>
+  @if (carregandoDestaques()) {
+    <p role="status">Carregando os produtos em destaque...</p>
+  } @else if (destaques().length > 0) {
+    <div class="product-grid">
+      @for (produto of destaques(); track produto.id) {
+        <article class="product-card">
+          <a [routerLink]="['/produto', produto.id]" [attr.aria-label]="'Ver detalhes de ' + produto.nome">
+            <img [ngSrc]="imagemSrc(produto.imagem)" width="700" height="500" [alt]="produto.nome" />
+            <div><p class="category">{{ produto.categoriaNome || 'Doce Raiz' }}</p><h3>{{ produto.nome }}</h3></div>
+          </a>
+        </article>
+      }
+    </div>
+  } @else {
+    <p role="status">{{ erroDestaques() ? 'Não foi possível carregar os destaques.' : 'Novas criações em breve.' }}</p>
+  }
 </section>
 
 <section id="historia" class="tradition" aria-labelledby="tradition-title">

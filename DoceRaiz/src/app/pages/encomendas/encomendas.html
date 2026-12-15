@@ -1,0 +1,52 @@
+<section class="orders-page" aria-labelledby="orders-title">
+  <header class="orders-heading">
+    <div>
+      <p class="eyebrow">{{ administrador ? 'Painel administrativo' : 'Área do cliente' }}</p>
+      <h1 id="orders-title">{{ administrador ? 'Encomendas' : 'Minhas encomendas' }}</h1>
+    </div>
+    @if (!administrador) {
+      <a class="action-link" routerLink="/encomendar">Nova encomenda</a>
+    }
+  </header>
+
+  <label class="status-filter">
+    Filtrar por status
+    <select [formControl]="statusFiltro">
+      <option value="">Todos os status</option>
+      @for (estado of estados; track estado) {
+        <option [value]="estado">{{ statusLabel(estado) }}</option>
+      }
+    </select>
+  </label>
+
+  @if (carregando()) {
+    <div class="orders-state" role="status">Carregando encomendas...</div>
+  } @else if (erro(); as mensagem) {
+    <div class="orders-state error" role="alert">{{ mensagem }}</div>
+  } @else if (encomendas().length > 0) {
+    <div class="orders-list">
+      @for (encomenda of encomendas(); track encomenda.id) {
+        <article class="order-card">
+          <div class="order-main">
+            <div>
+              <p class="order-number">Encomenda #{{ encomenda.id }}</p>
+              @if (administrador) { <p class="order-client">{{ encomenda.clienteNome }}</p> }
+              <p class="order-date">Solicitada em {{ formatarData(encomenda.dataSolicitacao) }}</p>
+              <p class="order-date">Data pretendida: {{ formatarData(encomenda.dataPretendida) }}</p>
+            </div>
+            <div class="order-meta">
+              <span class="status-badge">{{ statusLabel(encomenda.status) }}</span>
+              <strong>{{ formatarPreco(encomenda.valorTotal) }}</strong>
+              <a [routerLink]="administrador ? ['/admin/encomendas', encomenda.id] : ['/cliente/encomendas', encomenda.id]">Ver detalhes</a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="orders-state">
+      <h2>Nenhuma encomenda encontrada</h2>
+      <p>{{ statusFiltro.value ? 'Tente selecionar outro status.' : 'As encomendas aparecerão aqui quando forem solicitadas.' }}</p>
+    </div>
+  }
+</section>

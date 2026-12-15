@@ -8,3 +8,8 @@ input { width: min(420px, 100%); border: 1px solid var(--areia); border-radius: 
 .empty-state { margin-top: 1rem; border: 1px dashed var(--areia); border-radius: 12px; background: white; padding: 2.5rem 1rem; text-align: center; color: var(--marrom); }
 .empty-state p { margin: 0 0 .35rem; font-weight: 800; }
 .empty-state small { color: #765d4f; }
+.client-list { display: grid; gap: .65rem; margin-top: 1rem; }
+.client-row { display: flex; justify-content: space-between; gap: 1rem; border: 1px solid var(--areia); border-radius: 12px; background: white; padding: 1rem 1.15rem; color: var(--marrom); }
+.client-row > div { display: grid; gap: .25rem; }
+.client-row span, .client-row small { color: #765d4f; font-size: .88rem; }
+@media (max-width: 560px) { .client-row { flex-direction: column; } }

@@ -1,21 +1,23 @@
 <section class="product-page">
-  @if (produto(); as item) {
+  @if (carregando()) {
+    <div class="not-found" role="status"><p>Carregando produto...</p></div>
+  } @else if (produto(); as item) {
     <div class="product-layout">
       <div class="product-image">
-        <img [ngSrc]="item.imagemUrl" width="900" height="700" [alt]="item.nome" priority />
+        <img [ngSrc]="imagemSrc(item.imagem)" width="900" height="700" [alt]="item.nome" priority />
       </div>
 
       <article class="product-info">
-        <p class="category">{{ item.categoria.nome }}</p>
+        <p class="category">{{ item.categoriaNome || 'Doce artesanal' }}</p>
         <h1>{{ item.nome }}</h1>
         <p class="availability" [class.unavailable]="!item.disponivel">
           {{ item.disponivel ? 'Disponível para encomenda' : 'Produto indisponível' }}
         </p>
-        <p class="description">{{ item.descricaoCompleta }}</p>
-        <p class="demo-price"><span>Preço demonstrativo</span><strong>{{ formatarPreco(item) }}</strong></p>
+        <p class="description">{{ item.descricao || 'Feito artesanalmente pela Doce Raiz.' }}</p>
+        <p class="demo-price"><span>Preço</span><strong>{{ formatarPreco(item) }}</strong></p>
 
         @if (item.disponivel) {
-          <a class="order-button" [routerLink]="['/encomendar']" [queryParams]="{ produto: item.slug }">Solicitar encomenda</a>
+          <a class="order-button" [routerLink]="['/encomendar']" [queryParams]="{ produtoId: item.id }">Solicitar encomenda</a>
         } @else {
           <button class="order-button" type="button" disabled>Solicitar encomenda</button>
         }
@@ -26,8 +28,8 @@
     </div>
   } @else {
     <div class="not-found">
-      <p class="category">Produto não encontrado</p>
-      <h1>Esta criação não está disponível no catálogo</h1>
+      <p class="category">{{ erro() ? 'Não foi possível carregar' : 'Produto não encontrado' }}</p>
+      <h1>{{ erro() || 'Esta criação não está disponível no catálogo' }}</h1>
       <a routerLink="/catalogo">Voltar ao catálogo</a>
     </div>
   }

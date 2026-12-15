@@ -7,7 +7,7 @@
     <form [formGroup]="cadastroForm" (ngSubmit)="enviar()" novalidate>
       <label>
         Nome completo
-        <input type="text" formControlName="nome" autocomplete="name" />
+        <input type="text" formControlName="nome" autocomplete="name" maxlength="120" />
         @if (cadastroForm.controls.nome.touched && cadastroForm.controls.nome.invalid) {
           <small>Informe um nome com pelo menos 3 caracteres.</small>
         }

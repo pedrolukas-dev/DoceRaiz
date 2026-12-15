@@ -1,0 +1,22 @@
+<section class="dashboard-page" aria-labelledby="dashboard-title">
+  <header>
+    <p class="eyebrow">Visão geral</p>
+    <h1 id="dashboard-title">Painel administrativo</h1>
+    <p>Resumo atualizado dos cadastros e encomendas da Doce Raiz.</p>
+  </header>
+
+  @if (carregando()) {
+    <p class="dashboard-state" role="status">Carregando indicadores...</p>
+  } @else if (erro()) {
+    <p class="dashboard-state error" role="alert">Não foi possível carregar o resumo. Tente novamente mais tarde.</p>
+  } @else {
+    <div class="indicator-grid">
+      @for (indicador of indicadores(); track indicador.titulo) {
+        <article class="indicator-card">
+          <span>{{ indicador.titulo }}</span>
+          <strong>{{ indicador.valor }}</strong>
+        </article>
+      }
+    </div>
+  }
+</section>

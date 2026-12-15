@@ -1,12 +1,12 @@
-import { Categoria } from '../models/categoria';
-import { Produto } from '../models/produto';
+import { CategoriaDemonstrativa } from '../models/categoria-demonstrativa';
+import { ProdutoDemonstrativo } from '../models/produto-demonstrativo';
 
-export const CATEGORIAS_DEMO: readonly Categoria[] = [
+export const CATEGORIAS_DEMO: readonly CategoriaDemonstrativa[] = [
   { id: 1, nome: 'Bolos', slug: 'bolos', ativo: true },
   { id: 2, nome: 'Tortas', slug: 'tortas', ativo: true },
 ];
 
-export const PRODUTOS_DEMO: readonly Produto[] = [
+export const PRODUTOS_DEMO: readonly ProdutoDemonstrativo[] = [
   {
     id: 1,
     slug: 'bolo-tres-chocolates',

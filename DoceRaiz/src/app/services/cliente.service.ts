@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Cliente } from '../models/cliente';
+import { ClienteRequest } from '../models/cliente-request';
 
 @Injectable({
   providedIn: 'root',
@@ -19,7 +20,11 @@ export class ClienteService {
     return this.http.get<Cliente>(`${this.endpoint}/${id}`);
   }
 
-  cadastrar(cliente: Omit<Cliente, 'id'>): Observable<Cliente> {
-    return this.http.post<Cliente>(this.endpoint, cliente);
+  buscarPorUsuario(usuarioId: number): Observable<Cliente> {
+    return this.http.get<Cliente>(`${this.endpoint}/usuario/${usuarioId}`);
+  }
+
+  atualizar(id: number, cliente: ClienteRequest): Observable<Cliente> {
+    return this.http.put<Cliente>(`${this.endpoint}/${id}`, cliente);
   }
 }

@@ -21,7 +21,7 @@ export class Cadastrar {
   protected readonly mensagemSucesso = signal<string | null>(null);
 
   protected readonly cadastroForm = this.formBuilder.nonNullable.group({
-    nome: ['', [Validators.required, Validators.minLength(3)]],
+    nome: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(120)]],
     email: ['', [Validators.required, Validators.email]],
     telefone: ['', [Validators.required]],
     senha: ['', [Validators.required, Validators.minLength(8)]],

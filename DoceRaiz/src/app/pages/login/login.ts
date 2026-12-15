@@ -15,20 +15,18 @@ import { AuthService } from '../../core/auth/auth.service';
 export class Login {
   private readonly formBuilder = inject(FormBuilder);
   private readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   protected readonly carregando = signal(false);
   protected readonly mensagemErro = signal<string | null>(null);
-
   protected readonly loginForm = this.formBuilder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     senha: ['', [Validators.required]],
   });
 
-  protected enviar(): void {
+  protected entrar(): void {
     this.mensagemErro.set(null);
-
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
@@ -38,25 +36,27 @@ export class Login {
     this.auth.login(this.loginForm.getRawValue()).pipe(
       finalize(() => this.carregando.set(false)),
     ).subscribe({
-      next: () => {
+      next: (resposta) => {
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-        if (returnUrl?.startsWith('/')) {
+        if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//')) {
           void this.router.navigateByUrl(returnUrl);
-          return;
-        }
-
-        const perfil = this.auth.usuario()?.perfil;
-        void this.router.navigateByUrl(perfil === 'ADMIN' ? '/admin/dashboard' : '/cliente/dashboard');
-      },
-      error: (erro: HttpErrorResponse) => {
-        if (erro.status === 0) {
-          this.mensagemErro.set('Não foi possível conectar ao servidor de autenticação.');
-        } else if (erro.status === 401) {
-          this.mensagemErro.set('E-mail ou senha inválidos.');
         } else {
-          this.mensagemErro.set('Não foi possível realizar o acesso. Tente novamente.');
+          void this.router.navigate([resposta.perfil === 'ADMIN' ? '/admin/dashboard' : '/cliente/dashboard']);
         }
       },
+      error: (erro: unknown) => this.mensagemErro.set(this.mensagemParaErro(erro)),
     });
+  }
+
+  private mensagemParaErro(erro: unknown): string {
+    if (erro instanceof HttpErrorResponse) {
+      if (erro.status === 0) return 'Não foi possível conectar ao servidor. Tente novamente.';
+      if (erro.status === 401) return 'E-mail ou senha inválidos.';
+      if (erro.status === 400) return 'Informe um e-mail válido e uma senha.';
+    }
+    if (erro instanceof Error && erro.message.includes('token')) {
+      return 'O servidor não retornou um token de acesso válido.';
+    }
+    return 'Não foi possível entrar no momento. Tente novamente.';
   }
 }

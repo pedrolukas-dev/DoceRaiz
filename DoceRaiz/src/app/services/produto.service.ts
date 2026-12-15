@@ -1,23 +1,50 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+import { HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Produto } from '../models/produto';
+import { ProdutoRequest } from '../models/produto-request';
+
+export interface ProdutoFiltros {
+  nome?: string;
+  categoriaId?: number;
+  apenasDisponiveis?: boolean;
+}
 
 @Injectable({ providedIn: 'root' })
 export class ProdutoService {
   private readonly http = inject(HttpClient);
   private readonly endpoint = `${environment.apiUrl}/produtos`;
 
-  listar(): Observable<Produto[]> {
-    return this.http.get<Produto[]>(this.endpoint);
+  listar(filtros: ProdutoFiltros = {}): Observable<Produto[]> {
+    let params = new HttpParams();
+    if (filtros.nome?.trim()) params = params.set('nome', filtros.nome.trim());
+    if (filtros.categoriaId !== undefined) params = params.set('categoriaId', filtros.categoriaId);
+    if (filtros.apenasDisponiveis !== undefined) {
+      params = params.set('apenasDisponiveis', filtros.apenasDisponiveis);
+    }
+    return this.http.get<Produto[]>(this.endpoint, { params });
   }
 
   buscarPorId(id: number): Observable<Produto> {
     return this.http.get<Produto>(`${this.endpoint}/${id}`);
   }
 
-  buscarPorSlug(slug: string): Observable<Produto> {
-    return this.http.get<Produto>(`${this.endpoint}/slug/${slug}`);
+  cadastrar(produto: ProdutoRequest): Observable<Produto> {
+    return this.http.post<Produto>(this.endpoint, produto);
+  }
+
+  atualizar(id: number, produto: ProdutoRequest): Observable<Produto> {
+    return this.http.put<Produto>(`${this.endpoint}/${id}`, produto);
+  }
+
+  alterarDisponibilidade(id: number, disponivel: boolean): Observable<Produto> {
+    const params = new HttpParams().set('disponivel', disponivel);
+    return this.http.patch<Produto>(`${this.endpoint}/${id}/disponibilidade`, null, { params });
+  }
+
+  excluir(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.endpoint}/${id}`);
   }
 }
