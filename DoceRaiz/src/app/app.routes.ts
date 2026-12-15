@@ -56,7 +56,7 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       { path: 'dashboard', loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard), data: { title: 'Painel administrativo' } },
-      { path: 'produtos', loadComponent: () => import('./pages/placeholder/placeholder').then((m) => m.PlaceholderPage), data: { title: 'Produtos' } },
+      { path: 'produtos', loadComponent: () => import('./pages/admin-produtos/admin-produtos').then((m) => m.AdminProdutos), data: { title: 'Produtos' } },
       { path: 'categorias', loadComponent: () => import('./pages/placeholder/placeholder').then((m) => m.PlaceholderPage), data: { title: 'Categorias' } },
       { path: 'encomendas', loadComponent: () => import('./pages/encomendas/encomendas').then((m) => m.Encomendas), data: { title: 'Encomendas' } },
       { path: 'encomendas/:id', loadComponent: () => import('./pages/encomenda-detalhe/encomenda-detalhe').then((m) => m.EncomendaDetalhe), data: { title: 'Detalhes da encomenda' } },

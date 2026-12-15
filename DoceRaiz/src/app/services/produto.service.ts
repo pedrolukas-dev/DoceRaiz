@@ -35,6 +35,12 @@ export class ProdutoService {
     return this.http.post<Produto>(this.endpoint, produto);
   }
 
+  uploadImagem(id: number, arquivo: File): Observable<Produto> {
+    const formData = new FormData();
+    formData.append('arquivo', arquivo, arquivo.name);
+    return this.http.post<Produto>(`${this.endpoint}/${id}/imagem`, formData);
+  }
+
   atualizar(id: number, produto: ProdutoRequest): Observable<Produto> {
     return this.http.put<Produto>(`${this.endpoint}/${id}`, produto);
   }

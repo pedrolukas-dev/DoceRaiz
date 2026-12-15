@@ -7,6 +7,7 @@
 h2 { margin: 0 0 .8rem; font-family: var(--font-title); font-size: 1.05rem; }
 section p { line-height: 1.65; }
 section span { color: var(--areia); }
+section .footer-location { margin-top: 1.25rem; }
 section a { display: block; width: fit-content; margin: .5rem 0; color: #fffaf2; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 section a:hover { color: var(--areia); }
 .copyright { margin: 2.5rem 0 0; border-top: 1px solid rgba(245, 235, 221, .18); padding-top: 1.25rem; text-align: center; font-size: .78rem; }

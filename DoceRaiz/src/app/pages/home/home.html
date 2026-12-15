@@ -13,6 +13,7 @@
     <div class="hero-photo">
       <img
         src="/assets/images/bolos/bolo-tres-chocolates.jfif"
+        (error)="imagemFalhou($event)"
         width="900"
         height="700"
         alt="Bolo artesanal de três chocolates da Doce Raiz"
@@ -62,7 +63,7 @@
       @for (produto of destaques(); track produto.id) {
         <article class="product-card">
           <a [routerLink]="['/produto', produto.id]" [attr.aria-label]="'Ver detalhes de ' + produto.nome">
-            <img [ngSrc]="imagemSrc(produto.imagem)" (error)="imagemFalhou($event)" width="700" height="500" [alt]="produto.nome" />
+            <img [ngSrc]="imagemSrc(produto.imagem, produto.nome)" (error)="imagemFalhou($event)" width="700" height="500" [alt]="produto.nome" />
             <div><p class="category">{{ produto.categoriaNome || 'Doce Raiz' }}</p><h3>{{ produto.nome }}</h3></div>
           </a>
         </article>

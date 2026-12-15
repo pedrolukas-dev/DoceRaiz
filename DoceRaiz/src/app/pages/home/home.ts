@@ -36,8 +36,8 @@ export class Home {
     });
   }
 
-  protected imagemSrc(imagem: string | null): string {
-    return produtoImageUrl(imagem);
+  protected imagemSrc(imagem: string | null, nomeProduto?: string | null): string {
+    return produtoImageUrl(imagem, nomeProduto);
   }
 
   protected imagemFalhou(event: Event): void {

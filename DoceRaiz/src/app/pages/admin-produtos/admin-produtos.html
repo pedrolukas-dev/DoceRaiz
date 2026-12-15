@@ -1,0 +1,129 @@
+<section class="admin-products" aria-labelledby="admin-products-title">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">Administração</p>
+      <h1 id="admin-products-title">Produtos</h1>
+      <p>Cadastre produtos e envie ou substitua suas imagens.</p>
+    </div>
+    <button class="refresh-button" type="button" (click)="carregarProdutos()" [disabled]="carregandoProdutos()">Atualizar lista</button>
+  </header>
+
+  @if (erro(); as mensagem) {
+    <p class="notice error" role="alert">{{ mensagem }}</p>
+  }
+  @if (sucesso(); as mensagem) {
+    <p class="notice success" role="status">{{ mensagem }}</p>
+  }
+  @if (imagemErro(); as mensagem) {
+    <p class="notice error" role="alert">{{ mensagem }}</p>
+  }
+
+  <article class="panel create-panel" aria-labelledby="create-product-title">
+    <h2 id="create-product-title">Cadastrar produto</h2>
+    @if (carregandoCategorias()) {
+      <p role="status">Carregando categorias...</p>
+    } @else if (categorias().length === 0) {
+      <p class="notice error" role="alert">Não há categorias cadastradas. Cadastre uma categoria antes de criar produtos.</p>
+    } @else {
+      <form [formGroup]="produtoForm" (ngSubmit)="cadastrarProduto()" novalidate>
+        <div class="form-grid">
+          <label class="field field-wide">
+            Nome
+            <input type="text" formControlName="nome" maxlength="120" autocomplete="off" />
+            @if (produtoForm.controls.nome.touched && produtoForm.controls.nome.invalid) {
+              <small>Informe o nome do produto (até 120 caracteres).</small>
+            }
+          </label>
+
+          <label class="field">
+            Preço (R$)
+            <input type="number" formControlName="preco" min="0.01" step="0.01" />
+            @if (produtoForm.controls.preco.touched && produtoForm.controls.preco.invalid) {
+              <small>Informe um preço maior que zero.</small>
+            }
+          </label>
+
+          <label class="field">
+            Categoria
+            <select formControlName="categoriaId">
+              <option [ngValue]="0">Selecione uma categoria</option>
+              @for (categoria of categorias(); track categoria.id) {
+                <option [ngValue]="categoria.id">{{ categoria.nome }}</option>
+              }
+            </select>
+            @if (produtoForm.controls.categoriaId.touched && produtoForm.controls.categoriaId.invalid) {
+              <small>Selecione uma categoria.</small>
+            }
+          </label>
+
+          <label class="field field-wide">
+            Descrição <span>(opcional, até 500 caracteres)</span>
+            <textarea formControlName="descricao" rows="3" maxlength="500"></textarea>
+          </label>
+
+          <label class="field">
+            Imagem do produto <span>(PNG, JPEG ou GIF; até 5 MB)</span>
+            <input type="file" accept="image/png,image/jpeg,image/gif" (change)="selecionarImagemNova($event)" />
+          </label>
+
+          <label class="checkbox-field">
+            <input type="checkbox" formControlName="disponivel" />
+            Disponível para encomenda
+          </label>
+        </div>
+
+        @if (imagemNova(); as imagem) {
+          <div class="selected-image">
+            <img [src]="imagem.previewUrl" width="120" height="90" alt="Prévia da imagem selecionada" />
+            <span>{{ imagem.arquivo.name }} · {{ (imagem.arquivo.size / 1024 / 1024).toFixed(2) }} MB</span>
+          </div>
+        }
+
+        <button class="primary-button" type="submit" [disabled]="salvando() || !categorias().length">
+          {{ salvando() ? 'Salvando produto e imagem...' : 'Cadastrar produto' }}
+        </button>
+      </form>
+    }
+  </article>
+
+  <section class="products-section" aria-labelledby="product-list-title">
+    <div class="section-heading">
+      <h2 id="product-list-title">Produtos cadastrados</h2>
+      <span>{{ produtos().length }} produto(s)</span>
+    </div>
+
+    @if (carregandoProdutos()) {
+      <p class="panel" role="status">Carregando produtos...</p>
+    } @else if (produtos().length === 0) {
+      <p class="panel empty-state">Nenhum produto encontrado.</p>
+    } @else {
+      <div class="products-list">
+        @for (produto of produtos(); track produto.id) {
+          <article class="product-row">
+            <img class="product-photo" [ngSrc]="imagemSrc(produto)" (error)="imagemFalhou($event)" width="120" height="90" [alt]="produto.nome" />
+            <div class="product-info">
+              <h3>{{ produto.nome }}</h3>
+              <p>{{ produto.categoriaNome || 'Categoria não informada' }} · {{ formatarPreco(produto.preco) }}</p>
+              <span class="availability" [class.unavailable]="!produto.disponivel">
+                {{ produto.disponivel ? 'Disponível' : 'Indisponível' }}
+              </span>
+            </div>
+            <div class="image-actions">
+              <label class="file-button">
+                Escolher imagem
+                <input type="file" accept="image/png,image/jpeg,image/gif" [attr.aria-label]="'Escolher imagem para ' + produto.nome" (change)="selecionarImagemProduto($event, produto.id)" />
+              </label>
+              @if (imagensDeProdutos()[produto.id]; as imagem) {
+                <span class="file-name">{{ imagem.arquivo.name }}</span>
+                <img class="image-preview" [src]="imagem.previewUrl" width="72" height="54" alt="Prévia da nova imagem" />
+              }
+              <button class="upload-button" type="button" [disabled]="!imagensDeProdutos()[produto.id] || produtoEmUpload() !== null" (click)="enviarImagemProduto(produto)">
+                {{ produtoEmUpload() === produto.id ? 'Enviando...' : 'Enviar / substituir' }}
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</section>
