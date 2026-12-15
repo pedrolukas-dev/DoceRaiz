@@ -4,6 +4,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Produto } from '../../models/produto';
 import { ProdutoService } from '../../services/produto.service';
+import { produtoImageUrl, usarImagemReserva } from '../../utils/product-image';
 
 @Component({
   selector: 'app-home',
@@ -36,7 +37,10 @@ export class Home {
   }
 
   protected imagemSrc(imagem: string | null): string {
-    if (!imagem) return '/assets/images/bolos/bolo-chocolate.jfif';
-    return /^https?:\/\//i.test(imagem) ? imagem : `/${imagem.replace(/^\/+/, '')}`;
+    return produtoImageUrl(imagem);
+  }
+
+  protected imagemFalhou(event: Event): void {
+    usarImagemReserva(event);
   }
 }

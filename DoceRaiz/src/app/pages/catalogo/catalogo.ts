@@ -10,6 +10,7 @@ import { Categoria } from '../../models/categoria';
 import { Produto } from '../../models/produto';
 import { CategoriaService } from '../../services/categoria.service';
 import { ProdutoService } from '../../services/produto.service';
+import { produtoImageUrl, usarImagemReserva } from '../../utils/product-image';
 
 @Component({
   selector: 'app-catalogo',
@@ -77,8 +78,11 @@ export class Catalogo {
   }
 
   protected imagemSrc(imagem: string | null): string {
-    if (!imagem) return '/assets/images/bolos/bolo-chocolate.jfif';
-    return /^https?:\/\//i.test(imagem) ? imagem : `/${imagem.replace(/^\/+/, '')}`;
+    return produtoImageUrl(imagem);
+  }
+
+  protected imagemFalhou(event: Event): void {
+    usarImagemReserva(event);
   }
 
   protected formatarPreco(produto: Produto): string {

@@ -31,7 +31,7 @@
         <article class="product-card">
           <a [routerLink]="['/produto', produto.id]" [attr.aria-label]="'Ver detalhes de ' + produto.nome">
             <div class="image-wrap">
-              <img [ngSrc]="imagemSrc(produto.imagem)" width="700" height="500" [alt]="produto.nome" />
+              <img [ngSrc]="imagemSrc(produto.imagem)" (error)="imagemFalhou($event)" width="700" height="500" [alt]="produto.nome" />
               <span class="availability" [class.unavailable]="!produto.disponivel">
                 {{ produto.disponivel ? 'Disponível' : 'Indisponível' }}
               </span>

@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Produto as ProdutoModel } from '../../models/produto';
 import { ProdutoService } from '../../services/produto.service';
+import { produtoImageUrl, usarImagemReserva } from '../../utils/product-image';
 
 @Component({
   selector: 'app-produto',
@@ -49,8 +50,11 @@ export class Produto {
   }
 
   protected imagemSrc(imagem: string | null): string {
-    if (!imagem) return '/assets/images/bolos/bolo-chocolate.jfif';
-    return /^https?:\/\//i.test(imagem) ? imagem : `/${imagem.replace(/^\/+/, '')}`;
+    return produtoImageUrl(imagem);
+  }
+
+  protected imagemFalhou(event: Event): void {
+    usarImagemReserva(event);
   }
 
   protected formatarPreco(produto: ProdutoModel): string {
